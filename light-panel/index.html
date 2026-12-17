@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light Panel · Night Club demo</title>
+<meta name="description" content="A just-for-fun nightclub version of the Light Panel, by Lug & Lantern Web Studio.">
+<meta name="theme-color" content="#07060F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root { --bg: #07060F; --panel: #110F1F; --line: #2A2545; --ink: #F1EEFF; --soft: #A29CC4; --neon: #FF3DCB; --cyan: #29E7FF; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 400 15px/1.45 "Space Grotesk", system-ui, sans-serif; }
+a { color: var(--cyan); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 16px; border-bottom: 1px solid var(--line); font-size: .85rem; color: var(--soft); }
+.top b { color: var(--ink); letter-spacing: .04em; }
+.app { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); min-height: calc(100vh - 46px); }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; } .stage { order: -1; height: 56vh; min-height: 340px; } }
+.panel { padding: 18px 16px 28px; border-right: 1px solid var(--line); background: linear-gradient(180deg, #120F22, #0B0916); display: flex; flex-direction: column; gap: 18px; }
+h1 { margin: 0; font-size: 1.35rem; letter-spacing: .02em; }
+h1 small { display: block; font: 500 .7rem/1.4 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--neon); text-shadow: 0 0 10px rgba(255,61,203,.6); }
+.k { margin: 0 0 8px; font: 500 .68rem/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.scene { min-height: 52px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 600 .92rem "Space Grotesk", sans-serif; text-align: left; cursor: pointer; position: relative; overflow: hidden; }
+.scene span { display: block; font-weight: 400; font-size: .74rem; color: var(--soft); }
+.scene::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, var(--neon)); }
+.scene[aria-pressed="true"] { border-color: var(--c, var(--neon)); box-shadow: 0 0 0 1px var(--c, var(--neon)), 0 0 22px -6px var(--c, var(--neon)); }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); background: var(--c); cursor: pointer; box-shadow: 0 0 14px -2px var(--c); }
+.sw[aria-pressed="true"] { border-color: #fff; transform: scale(1.12); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+input[type=range] { width: 100%; accent-color: var(--neon); }
+.val { font: 500 .8rem "JetBrains Mono", monospace; color: var(--cyan); min-width: 4.5em; text-align: right; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+.toggle input { appearance: none; width: 44px; height: 26px; border-radius: 99px; background: #2B2645; position: relative; cursor: pointer; transition: background .2s; }
+.toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.toggle input:checked { background: var(--neon); }
+.toggle input:checked::after { transform: translateX(18px); }
+.bulbs { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bulb { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: .9rem; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c, #333); box-shadow: 0 0 10px var(--c, transparent); flex: none; }
+.bulb .name { flex: 1; }
+.bulb small { font: 500 .7rem "JetBrains Mono", monospace; color: var(--soft); }
+.bulb.offline { opacity: .7; }
+.bulb.offline small { color: #FF8A65; }
+.bulb button { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 3px 8px; font: 600 .74rem "Space Grotesk"; cursor: pointer; }
+.bulb button[aria-pressed="false"] { color: var(--soft); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.note { margin: 0; font-size: .8rem; color: var(--soft); }
+.stage { position: relative; overflow: hidden; background: #050409; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.badge { position: absolute; left: 14px; bottom: 14px; padding: 6px 10px; border-radius: 99px; background: rgba(10,8,20,.7); border: 1px solid var(--line); font: 500 .72rem "JetBrains Mono", monospace; color: var(--soft); backdrop-filter: blur(6px); }
+</style>
+</head>
+<body>
+<div class="top"><span><b>Light Panel</b> · night club edition · just for fun</span><a href="/#work">← Back to Lug &amp; Lantern</a></div>
+<div class="app">
+  <aside class="panel" aria-label="Light controls">
+    <h1><small>Live demo</small>Club Lights</h1>
+    <div>
+      <p class="k">Scenes</p>
+      <div class="scenes" id="scenes"></div>
+    </div>
+    <div>
+      <p class="k">Color (for Solid)</p>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div>
+      <div class="row"><p class="k" style="margin:0">Brightness</p><span class="val" id="brightVal">85%</span></div>
+      <input type="range" id="bright" min="10" max="100" value="85" aria-label="Brightness">
+    </div>
+    <div>
+      <div class="row"><p class="k" style="margin:0">Tempo</p><span class="val" id="bpmVal">118 BPM</span></div>
+      <input type="range" id="bpm" min="60" max="150" value="118" aria-label="Tempo in beats per minute">
+    </div>
+    <div class="row">
+      <label class="toggle"><input type="checkbox" id="power" checked> Power</label>
+      <label class="toggle"><input type="checkbox" id="ball" checked> Disco ball</label>
+    </div>
+    <div>
+      <p class="k">Lights</p>
+      <ul class="bulbs" id="bulbs"></ul>
+    </div>
+    <p class="note">A fun demo of the Light Panel idea. The real build is a calm control screen for home smart lights.</p>
+  </aside>
+  <main class="stage" id="stage">
+    <canvas id="room" role="img" aria-label="A night club room. The ceiling lights, beams and dance floor follow the controls."></canvas>
+    <span class="badge" id="badge">Neon Night · 118 BPM</span>
+  </main>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SCENES = [
+  { id: 'neon', name: 'Neon Night', sub: 'Pink and cyan sweep', c: '#FF3DCB' },
+  { id: 'rainbow', name: 'Rainbow Chase', sub: 'Colors run the room', c: '#FFD43B' },
+  { id: 'ocean', name: 'Deep Ocean', sub: 'Slow blue waves', c: '#29E7FF' },
+  { id: 'sunset', name: 'Sunset Lounge', sub: 'Warm, easy glow', c: '#FF8A3D' },
+  { id: 'pulse', name: 'Bass Pulse', sub: 'Breathes on the beat', c: '#8B5CFF' },
+  { id: 'solid', name: 'Solid', sub: 'Pick a color below', c: '#FFFFFF' }
+];
+const SWATCHES = ['#FF3DCB', '#29E7FF', '#8B5CFF', '#FFD43B', '#FF8A3D', '#3DFF8B', '#FF3D3D', '#FFFFFF'];
+const BULBS = [
+  { name: 'DJ booth wash', on: true }, { name: 'Ceiling can 1', on: true }, { name: 'Ceiling can 2', on: true },
+  { name: 'Ceiling can 3', on: true }, { name: 'Ceiling can 4', on: true }, { name: 'Dance floor', on: true },
+  { name: 'Patio string', on: false, offline: true }
+];
+const st = { scene: 'neon', solid: '#FF3DCB', bright: 0.85, bpm: 118, power: true, ball: true };
+
+// --- Controls ---
+const scenesEl = $('#scenes');
+for (const s of SCENES) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'scene'; b.style.setProperty('--c', s.c);
+  b.innerHTML = s.name + '<span>' + s.sub + '</span>'; b.dataset.id = s.id;
+  b.addEventListener('click', () => { st.scene = s.id; sync(); });
+  scenesEl.append(b);
+}
+const swEl = $('#swatches');
+for (const c of SWATCHES) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.setProperty('--c', c); b.setAttribute('aria-label', 'Color ' + c);
+  b.addEventListener('click', () => { st.solid = c; st.scene = 'solid'; sync(); });
+  swEl.append(b);
+}
+const bulbsEl = $('#bulbs');
+BULBS.forEach((bl, i) => {
+  const li = document.createElement('li'); li.className = 'bulb' + (bl.offline ? ' offline' : '');
+  li.innerHTML = '<span class="dot"></span><span class="name">' + bl.name + '<br><small>' + (bl.offline ? 'no signal' : 'connected') + '</small></span>' + (bl.offline ? '' : '<button type="button" aria-pressed="true">On</button>');
+  const btn = li.querySelector('button');
+  if (btn) btn.addEventListener('click', () => { bl.on = !bl.on; btn.setAttribute('aria-pressed', String(bl.on)); btn.textContent = bl.on ? 'On' : 'Off'; });
+  bl.el = li; bulbsEl.append(li);
+});
+$('#bright').addEventListener('input', e => { st.bright = e.target.value / 100; $('#brightVal').textContent = e.target.value + '%'; });
+$('#bpm').addEventListener('input', e => { st.bpm = +e.target.value; $('#bpmVal').textContent = st.bpm + ' BPM'; sync(); });
+$('#power').addEventListener('change', e => { st.power = e.target.checked; sync(); });
+$('#ball').addEventListener('change', e => { st.ball = e.target.checked; });
+function sync() {
+  for (const b of scenesEl.children) b.setAttribute('aria-pressed', String(b.dataset.id === st.scene));
+  for (const b of swEl.children) b.setAttribute('aria-pressed', String(st.scene === 'solid' && b.style.getPropertyValue('--c') === st.solid));
+  $('#badge').textContent = st.power ? SCENES.find(s => s.id === st.scene).name + ' · ' + st.bpm + ' BPM' : 'Power off';
+}
+sync();
+
+// --- Color for each light, per scene ---
+const hsl = (h, s, l) => 'hsl(' + ((h % 360) + 360) % 360 + ' ' + s + '% ' + l + '%)';
+function colorFor(i, n, t) {
+  const beat = t * st.bpm / 60;
+  switch (st.scene) {
+    case 'neon': return (Math.floor(beat / 2) + i) % 2 ? '#FF3DCB' : '#29E7FF';
+    case 'rainbow': return hsl(beat * 40 + i * (360 / n), 100, 58);
+    case 'ocean': return hsl(195 + Math.sin(t * 0.8 + i) * 25, 95, 50 + Math.sin(t * 1.3 + i * 0.7) * 8);
+    case 'sunset': return hsl(18 + Math.sin(t * 0.5 + i * 0.8) * 16, 100, 56);
+    case 'pulse': return hsl(265 + i * 6, 95, 60);
+    default: return st.solid;
+  }
+}
+function levelFor(i, t) {
+  const beat = t * st.bpm / 60, ph = beat % 1;
+  if (st.scene === 'pulse') return reduced ? 0.8 : 0.45 + 0.55 * Math.pow(1 - ph, 2);
+  if (st.scene === 'rainbow' && !reduced) return 0.65 + 0.35 * (Math.floor(beat) % 6 === i % 6 ? 1 : 0.4);
+  return 1;
+}
+
+// --- The room ---
+const cv = $('#room'), c = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1, T = 0, last = performance.now();
+function size() { const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+addEventListener('resize', size); size();
+const sparkles = Array.from({ length: 70 }, () => ({ a: Math.random() * Math.PI * 2, r: Math.random(), s: Math.random() }));
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!reduced) T += dt;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = '#050409'; c.fillRect(0, 0, W, H);
+  const on = st.power, B = st.bright, n = 4;
+  // back wall + floor
+  const floorY = H * 0.62;
+  const wall = c.createLinearGradient(0, 0, 0, floorY); wall.addColorStop(0, '#0A0816'); wall.addColorStop(1, '#120F24');
+  c.fillStyle = wall; c.fillRect(0, 0, W, floorY);
+  // ceiling cans and beams (lights 1-4)
+  c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const bl = BULBS[i + 1], x = W * (0.16 + i * 0.227), col = colorFor(i, n, T), lv = levelFor(i, T);
+    bl.color = on && bl.on ? col : null;
+    if (!on || !bl.on) continue;
+    const sweep = st.scene === 'ocean' || st.scene === 'sunset' ? Math.sin(T * 0.6 + i) * 0.25 : Math.sin(T * st.bpm / 60 * 0.5 + i * 1.3) * 0.45;
+    const tx = x + Math.sin(sweep) * H * 0.9, ty = H;
+    const g = c.createLinearGradient(x, 0, tx, ty); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.globalAlpha = 0.33 * B * lv;
+    c.fillStyle = g; c.beginPath(); c.moveTo(x - 6, 24); c.lineTo(tx - 90, ty); c.lineTo(tx + 90, ty); c.lineTo(x + 6, 24); c.closePath(); c.fill();
+    // pool of light on the floor
+    c.globalAlpha = 0.5 * B * lv;
+    const pg = c.createRadialGradient(tx, floorY + (H - floorY) * 0.55, 4, tx, floorY + (H - floorY) * 0.55, 110);
+    pg.addColorStop(0, col); pg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = pg; c.fillRect(tx - 120, floorY, 240, H - floorY);
+  }
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  // dance floor tiles (light 6)
+  const fl = BULBS[5], rows = 5, cols = 9;
+  fl.color = on && fl.on ? colorFor(3, 6, T + 0.5) : null;
+  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+    const y0 = floorY + (H - floorY) * (r / rows), y1 = floorY + (H - floorY) * ((r + 1) / rows);
+    const sp = (y) => 0.32 + 0.68 * ((y - floorY) / (H - floorY));
+    const xl = (k / cols - 0.5) * W * 1.1, xr = ((k + 1) / cols - 0.5) * W * 1.1;
+    let col = '#16122A';
+    if (on && fl.on) {
+      const beat = Math.floor(T * st.bpm / 60);
+      const lit = st.scene === 'solid' || ((r * 3 + k * 5 + beat) % 4 === 0);
+      if (lit) col = colorFor(k + r, 6, T);
+    }
+    c.globalAlpha = on && fl.on ? 0.55 * B + 0.15 : 1;
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(W / 2 + xl * sp(y0), y0); c.lineTo(W / 2 + xr * sp(y0), y0); c.lineTo(W / 2 + xr * sp(y1), y1); c.lineTo(W / 2 + xl * sp(y1), y1); c.closePath(); c.fill();
+    c.globalAlpha = 1; c.strokeStyle = '#05040A'; c.lineWidth = 2; c.stroke();
+  }
+  // DJ booth with its wash light (light 0)
+  const dj = BULBS[0]; dj.color = on && dj.on ? colorFor(2, 6, T) : null;
+  const bw = Math.min(260, W * 0.4), bx = W / 2 - bw / 2, by = floorY - 64;
+  if (dj.color) { c.globalAlpha = 0.45 * B; const wg = c.createRadialGradient(W / 2, by, 10, W / 2, by, bw); wg.addColorStop(0, dj.color); wg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = wg; c.fillRect(bx - bw / 2, by - bw, bw * 2, bw * 1.6); c.globalAlpha = 1; }
+  c.fillStyle = '#1B1733'; c.fillRect(bx, by, bw, 64); c.fillStyle = dj.color || '#2A2545'; c.fillRect(bx, by, bw, 4);
+  c.fillStyle = '#0E0C1C'; c.beginPath(); c.arc(bx + bw * 0.28, by + 30, 16, 0, Math.PI * 2); c.arc(bx + bw * 0.72, by + 30, 16, 0, Math.PI * 2); c.fill();
+  // ceiling can bodies
+  for (let i = 0; i < n; i++) {
+    const x = W * (0.16 + i * 0.227), bl = BULBS[i + 1];
+    c.fillStyle = '#1D1A30'; c.fillRect(x - 14, 0, 28, 24);
+    c.fillStyle = bl.color || '#2A2545'; c.beginPath(); c.ellipse(x, 24, 12, 4, 0, 0, Math.PI * 2); c.fill();
+  }
+  // disco ball
+  if (st.ball) {
+    const bx2 = W / 2, by2 = Math.min(90, H * 0.16), br = Math.min(34, W * 0.06);
+    c.strokeStyle = '#3A3555'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx2, 0); c.lineTo(bx2, by2 - br); c.stroke();
+    const bg = c.createRadialGradient(bx2 - br * 0.4, by2 - br * 0.4, 2, bx2, by2, br); bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(1, '#6E6890');
+    c.fillStyle = bg; c.beginPath(); c.arc(bx2, by2, br, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(20,18,35,.45)'; c.lineWidth = 1;
+    for (let k = -3; k <= 3; k++) { c.beginPath(); c.ellipse(bx2, by2, br, Math.abs(k) * br / 3.2 + 0.1, 0, 0, Math.PI * 2); c.stroke(); }
+    if (on) {
+      c.globalCompositeOperation = 'lighter';
+      for (const s of sparkles) {
+        const a = s.a + T * 0.35, x = bx2 + Math.cos(a) * (W * 0.55 * s.r + 30), y = by2 + Math.sin(a) * (H * 0.5 * s.r + 20) * 0.6 + H * 0.15 * s.r;
+        if (y < 0 || y > H) continue;
+        c.globalAlpha = (0.25 + 0.75 * Math.abs(Math.sin(T * 3 + s.s * 9))) * 0.7 * B;
+        c.fillStyle = colorFor(Math.floor(s.s * 4), 4, T); c.fillRect(x, y, 2.4, 2.4);
+      }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    }
+  }
+  // the panel shows each light's real color
+  for (const bl of BULBS) if (bl.el) { const d = bl.el.querySelector('.dot'); const v = bl.offline ? '' : (bl.color || ''); if (d._c !== v) { d._c = v; d.style.setProperty('--c', v || '#333'); } }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

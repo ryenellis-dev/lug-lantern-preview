@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1tKwcyIS+crbP5PD1vdQWeEXYt7EbqG6BitkU8GM4qE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Simple, fast websites for therapists, psychiatric nurse practitioners and small practices. A free sample first; most sites about $225.">
+<meta name="theme-color" content="#FBEBD2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FBEBD2" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lug &amp; Lantern Web Studio: websites for therapists and small practices">
+<meta property="og:description" content="Simple, fast websites for therapists, psychiatric nurse practitioners and small practices. A free sample first; most sites about $225.">
+<link rel="icon" href="favicon.ico">
+<title>Lug &amp; Lantern Web Studio: websites for therapists and small practices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+<style>
+/* Layout: the same calm shape as the practice sites we build. A soft lamplight-to-dusk first screen with the
+   lantern in an arch, then one idea per band, each ending in the way to book. One look, light only. */
+:root {
+  --bg: #FBF9F5; --ink: #15303A; --muted: #50646A; --accent: #1C5468; --accent-ink: #FFFFFF;
+  --soft: #E6EFF1; --line: #E4E3DC; --card: #FFFFFF; --g1: #FBEBD2; --g2: #DDEBEE;
+  --glow: #E9A23B; --ok: #2DAA6B; --err: #B3261E; --night: #0B1D21;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --r: 22px; --wrap: 1140px; color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.125rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-left: max(clamp(16px, 4vw, 36px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(16px, 4vw, 36px), env(safe-area-inset-right, 0px)); }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 99; padding: .6rem 1rem; background: var(--ink); color: var(--accent-ink); border-radius: 999px; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.topbar { background: var(--accent); color: var(--accent-ink); font-size: .92rem; text-align: center; padding: .55rem 1rem; }
+.hdr { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+.hdr-in { display: flex; align-items: center; gap: 1.5rem; min-height: 76px; }
+.logo { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+.logo svg { width: 40px; height: 40px; flex: none; }
+.logo span { font: 500 1.3rem/1.05 var(--serif); }
+.logo small { display: block; margin-top: 2px; font: 600 .68rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.nav { display: flex; gap: 1.6rem; }
+.nav a { color: var(--ink); text-decoration: none; font-size: 1.02rem; }
+.nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 900px) { .nav { display: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 54px; padding: .75rem 1.6rem; border-radius: 999px; font: 600 1.06rem/1.2 var(--sans); text-decoration: none; cursor: pointer; border: 2px solid var(--accent); transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease; }
+.btn-solid { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 24px -12px var(--accent); }
+.btn-solid:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px var(--accent); }
+.btn-soft { background: transparent; color: var(--accent); }
+.btn-soft:hover { background: var(--soft); }
+.btn-sm { min-height: 46px; padding: .5rem 1.2rem; font-size: .98rem; }
+
+.kicker { margin: 0 0 1rem; font: 600 .82rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 em, h2 em { font-style: italic; color: var(--accent); }
+
+/* First screen */
+.hero { background: linear-gradient(120deg, var(--g1), var(--g2)); overflow: hidden; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(3rem, 7vw, 5.5rem); }
+h1 { font-size: clamp(2.7rem, 6vw, 4.5rem); line-height: 1.04; }
+.lede { margin-top: 1.3rem; max-width: 30em; font-size: clamp(1.15rem, 1.7vw, 1.32rem); color: var(--muted); }
+.hero-btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.8rem 0 0; padding: 0; }
+.chips li { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .9rem; background: rgba(255,255,255,.72); border: 1px solid var(--line); border-radius: 999px; font-size: .95rem; }
+.chips li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--glow); }
+.hero-art { position: relative; max-width: 430px; justify-self: center; width: 100%; }
+.arch { width: 100%; aspect-ratio: 43 / 50; object-fit: cover; object-position: 50% 62%; border-radius: 215px 215px 26px 26px; background: var(--night); box-shadow: 0 40px 70px -40px rgba(11,29,33,.7); }
+.float { position: absolute; padding: .75rem 1.05rem; background: var(--card); border-radius: 16px; box-shadow: 0 18px 40px -20px rgba(0,0,0,.4); font-size: .95rem; line-height: 1.35; animation: bob 5s ease-in-out infinite; }
+.float b { display: block; font-weight: 600; }
+.float span { color: var(--muted); }
+.float.top { left: -8%; top: 16%; }
+.float.bottom { right: -5%; bottom: 10%; animation-delay: -2.5s; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: .4rem; box-shadow: 0 0 0 4px rgba(45,170,107,.18); }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; } .hero-art { max-width: 300px; } .float.top { left: -3%; } .float.bottom { right: -3%; } }
+
+/* Bands */
+.sec { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.sec.alt { background: var(--soft); }
+.sec-head { max-width: 40rem; margin-bottom: 2.2rem; }
+.sec-head h2, .book-side h2 { font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1.1; }
+.sec-head p:not(.kicker) { margin-top: .7rem; color: var(--muted); }
+.center { text-align: center; margin-inline: auto; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+@media (max-width: 820px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+.card { padding: 1.7rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
+.card h3 { margin: .7rem 0 .4rem; font-size: 1.6rem; line-height: 1.2; }
+.card p { color: var(--muted); }
+.num { font: 400 3rem/1 var(--serif); color: transparent; -webkit-text-stroke: 1.2px var(--accent); }
+.fine { margin-top: 1.3rem; font-size: .95rem; color: var(--muted); max-width: 52rem; }
+.next { margin-top: 2.2rem; }
+.center .next, .next.center { text-align: center; }
+
+/* Our work */
+.shot { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+.shot i { display: flex; gap: 6px; padding: 9px 12px; background: var(--soft); border-bottom: 1px solid var(--line); }
+.shot i::before, .shot i::after, .shot i b { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.shot i::before { background: #D9B7A8; } .shot i b { background: #E3CF9C; } .shot i::after { background: #A9CDB5; }
+.shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: center; padding: clamp(1.2rem, 3vw, 2rem); }
+.feature h3 { margin: .3rem 0 .5rem; font-size: clamp(1.9rem, 3vw, 2.4rem); }
+.feature .btn { margin-top: 1.4rem; }
+.tag { display: inline-flex; align-items: center; font-size: .92rem; font-weight: 600; color: var(--accent); }
+.sub-h { margin: 3rem 0 1.1rem; font: 600 .82rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+.work a { display: block; height: 100%; padding: 1rem 1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); color: var(--ink); text-decoration: none; transition: transform .15s ease, box-shadow .2s ease; }
+.work a:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -30px rgba(11,29,33,.5); }
+.work-name { display: block; margin-top: 1rem; font: 500 1.45rem/1.2 var(--serif); }
+.work-desc { display: block; color: var(--muted); font-size: 1rem; }
+.work-go { display: inline-block; margin-top: .5rem; color: var(--accent); font-weight: 600; }
+@media (max-width: 820px) { .feature, .work { grid-template-columns: 1fr; } }
+
+/* Pricing */
+.prices { margin: 1rem 0 0; display: grid; }
+.prices div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+.prices dt small { display: block; color: var(--muted); font-size: .95rem; }
+.prices dd { margin: 0; font-family: var(--serif); font-size: 1.4rem; white-space: nowrap; }
+.prices dd small { font: 400 .9rem var(--sans); color: var(--muted); margin-right: .3rem; }
+.big { margin-top: .6rem; font: 500 2.6rem/1 var(--serif); color: var(--ink); }
+.big small { font: 400 1rem var(--sans); color: var(--muted); }
+.plans { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.1rem 0 0; padding: 0; }
+.plans li { padding: .35rem .85rem; background: var(--soft); border-radius: 999px; font-size: .95rem; }
+
+/* Questions */
+.faq { max-width: 46rem; margin-inline: auto; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font: 500 1.35rem/1.3 var(--serif); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-size: 1.6rem; line-height: 1; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 1.2rem; color: var(--muted); }
+
+/* Booking */
+.book-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+@media (max-width: 860px) { .book-wrap { grid-template-columns: 1fr; } }
+.book-side > p:not(.kicker) { margin-top: .8rem; color: var(--muted); }
+.who { margin-top: 1.5rem; padding: 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 18px; display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: center; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(140deg, var(--g1), var(--g2)); color: var(--accent); font: 500 1.6rem var(--serif); border: 1px solid var(--line); }
+.who b { display: block; font: 500 1.3rem/1.2 var(--serif); }
+.who span { color: var(--muted); font-size: .98rem; }
+.hours { margin: 1.3rem 0 0; }
+.hours div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--line); font-size: 1rem; }
+.hours dt { color: var(--muted); }
+.hours dd { margin: 0; }
+.bk { padding: clamp(1.3rem, 3vw, 2rem); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 30px 60px -40px rgba(0,0,0,.35); min-width: 0; }
+.field { display: grid; gap: .35rem; margin: 0 0 1.1rem; border: 0; padding: 0; min-width: 0; }
+.field label, .field legend { font-weight: 600; font-size: 1rem; padding: 0; }
+.field legend { margin-bottom: .45rem; }
+.field .opt-note { font-weight: 400; color: var(--muted); }
+.field input[type=text], .field input[type=email], .field input[type=tel] { width: 100%; min-height: 52px; padding: .6rem .9rem; border: 1.5px solid #B9C2C2; border-radius: 14px; font: inherit; color: var(--ink); background: var(--card); }
+.field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--soft); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+@media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.opt { display: block; position: relative; }
+.opt input { position: absolute; opacity: 0; }
+.opt span { display: block; padding: .8rem 1rem; border: 1.5px solid var(--line); border-radius: 16px; cursor: pointer; text-align: center; transition: border-color .15s, background-color .15s; }
+.opt span:hover { border-color: var(--accent); }
+.opt input:checked + span { border-color: var(--accent); background: var(--soft); font-weight: 600; }
+.opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.days, .times { display: flex; flex-wrap: wrap; gap: .45rem; }
+.times { margin-top: .7rem; }
+.chip { min-width: 74px; min-height: 50px; padding: .4rem .7rem; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: 500 1rem/1.2 var(--sans); cursor: pointer; }
+.chip small { display: block; color: var(--muted); font-size: .82rem; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip[aria-pressed="true"] small { color: inherit; }
+.bk .btn { width: 100%; margin-top: .4rem; }
+.note { margin-top: .9rem; font-size: .95rem; color: var(--muted); text-align: center; }
+.err { margin-top: .7rem; color: var(--err); font-size: 1rem; font-weight: 600; }
+.err:empty { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.done { text-align: center; padding-block: .5rem; }
+.done .tick { width: 64px; height: 64px; margin: 0 auto 1rem; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--accent); font-size: 1.8rem; }
+.done h3 { font-size: 1.8rem; }
+.done p { margin-top: .8rem; color: var(--muted); }
+.done .btn { margin-top: 1.3rem; }
+.addr { user-select: all; font-weight: 600; color: var(--ink); }
+
+/* Closing band and footer */
+.cta { padding-block: clamp(3rem, 7vw, 5rem); background: linear-gradient(120deg, var(--g2), var(--g1)); text-align: center; }
+.cta h2 { font-size: clamp(2.1rem, 4.5vw, 3.1rem); }
+.cta p { margin: .7rem 0 1.6rem; color: var(--muted); }
+.foot { padding-block: 3rem 6rem; font-size: 1rem; color: var(--muted); }
+.foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+.foot h4 { margin: 0 0 .5rem; font: 500 1.15rem var(--serif); color: var(--ink); }
+.foot p { margin: 0 0 .3rem; }
+.mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: none; gap: .6rem; padding: .6rem max(16px, env(safe-area-inset-right, 0px)) calc(.6rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--bg) 95%, transparent); border-top: 1px solid var(--line); backdrop-filter: blur(10px); }
+.mbar .btn { flex: 1 1 auto; min-height: 48px; padding-inline: .8rem; font-size: .98rem; white-space: nowrap; }
+@media (max-width: 700px) { .mbar { display: flex; } .hdr .btn { display: none; } }
+
+/* 2026-12-15: start cards, about, pricing rows */
+.ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--soft); color: var(--accent); }
+.ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; align-items: start; }
+@media (max-width: 860px) { .start { grid-template-columns: 1fr; } }
+.start .card { box-shadow: 0 30px 60px -45px rgba(0,0,0,.35); }
+.start h3 { font-size: 1.9rem; }
+.start .btn { width: 100%; margin-top: 1rem; }
+.field input[type=url] { width: 100%; min-height: 52px; padding: .6rem .9rem; border: 1.5px solid #8C9A9B; border-radius: 14px; font: inherit; color: var(--ink); background: var(--card); }
+.field input[type=url]:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--soft); }
+.start .field { margin: 1.2rem 0 0; }
+.picked { margin-top: .9rem; font-weight: 600; min-height: 1.6em; }
+.about { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2rem); align-items: center; max-width: 46rem; margin-inline: auto; padding: clamp(1.4rem, 3vw, 2.2rem); }
+.about .avatar { width: 120px; height: 120px; font-size: 3rem; }
+.about h2 { font-size: clamp(2rem, 3.6vw, 2.6rem); line-height: 1.1; }
+.about .role { margin-top: .3rem; font-weight: 600; color: var(--accent); }
+.about p + p { margin-top: .8rem; color: var(--muted); }
+@media (max-width: 560px) { .about { grid-template-columns: 1fr; text-align: center; } .about .avatar { margin-inline: auto; } }
+.price-big { margin: .8rem 0 0; font: 500 clamp(2.6rem, 5vw, 3.4rem)/1 var(--serif); }
+.price-big small { font: 400 1rem var(--sans); color: var(--muted); }
+.work-desc.ex { color: var(--muted); }
+.pv { outline: 2px dashed #C9A227; outline-offset: 6px; border-radius: var(--r); position: relative; }
+.pv-tag { display: inline-block; margin-bottom: .6rem; padding: .2rem .6rem; background: #FFF4CC; color: #5C4708; border-radius: 8px; font-size: .85rem; font-weight: 600; }
+</style>
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="canonical" href="https://mysterymysterylugumpus.com/">
+<meta property="og:url" content="https://mysterymysterylugumpus.com/">
+<meta property="og:image" content="https://mysterymysterylugumpus.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lug &amp; Lantern Web Studio: websites for therapists and small practices">
+<meta property="og:site_name" content="Lug &amp; Lantern Web Studio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Preview of a web design studio home page for therapists and small practices: a lantern hero, example sites, three steps, simple prices, FAQ, and a free-sample and 15-minute-call section that opens an email.">
+</head>
+<body>
+<style>
+.ll-vers{position:fixed;left:14px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #dfe6ec;border-radius:999px;padding:5px 8px 5px 14px;font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#44505a;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.ll-vers a{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;text-decoration:none;color:inherit}
+.ll-vers a:hover{background:#eef2f5}
+.ll-vers a[aria-current]{background:#1C5468;color:#fff}
+@media (max-width:640px){.ll-vers{position:static;justify-content:center;border:0;border-radius:0;box-shadow:none;background:#fff6d6;color:#5c4708;padding:6px}.ll-vers a[aria-current]{background:#5c4708}}
+</style><nav class="ll-vers" aria-label="Compare versions">Compare <a href="index.html" aria-current="true" title="Version 1">1</a><a href="studio/index.html" title="Version 2">2</a><a href="studio/greenhouse.html" title="Version 3">3</a></nav>
+<meta name="claude:viewport-fit-sides" content="cover">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">Free sample site first. You pay only if you love it.</div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="Lug &amp; Lantern Web Studio, home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1C5468"/><path d="M13 9h8M17 6.3V9M11 28h12" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="11.5" y="12" width="11" height="13" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M17 15.2c1.7 1.5 2.2 2.8 2.2 3.9a2.2 2.2 0 0 1-4.4 0c0-1.1.5-2.4 2.2-3.9z" fill="#FFC56B"/></svg>
+      <span>Lug &amp; Lantern<small>Web Studio</small></span>
+    </a>
+    <nav class="nav" aria-label="Main"><a href="#work">Our work</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-solid btn-sm" href="#start">Get a free sample</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <p class="kicker">Websites for therapists &amp; small practices</p>
+      <h1>A website that brings you <em>new clients</em>.</h1>
+      <p class="lede">We make you a free sample first. Like it? We finish it and keep it running.</p>
+      <div class="hero-btns">
+        <a class="btn btn-solid" href="#start">Get a free sample →</a>
+        <a class="btn btn-soft" href="#call">Book a 15-minute call</a>
+      </div>
+      <ul class="chips"><li>Free sample first</li><li>Most sites about $225</li><li>One person, start to finish</li></ul>
+    </div>
+    <div class="hero-art">
+      <img class="arch" src="assets/lantern-tall.c7749f31.webp" width="960" height="1200" fetchpriority="high" alt="A brass lantern glowing at dusk, with town lights behind it">
+      <div class="float top"><b>Free sample</b><span>Before you pay anything</span></div>
+      <div class="float bottom"><b><span class="dot"></span>Next opening</b><span id="nextOpen">This week</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Our work</p><h2 id="work-h">See what <em>we build</em></h2></div>
+    <article class="card feature">
+      <div class="shot"><i><b></b></i><img src="assets/work-fernbrook.f9233c5e.webp" width="960" height="600" loading="lazy" alt="The Fernbrook Psychiatric Care home page: a calm green arch with a fern, and a Book a visit button"></div>
+      <div>
+        <span class="tag"><span class="dot"></span>Client site · Live</span>
+        <h3>Fernbrook Psychiatric Care</h3>
+        <p>Online psychiatric care in Pennsylvania.</p>
+        <a class="btn btn-soft btn-sm" href="https://fernbrook-psychiatric.web.app/" target="_blank" rel="noopener">Visit the site<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </article>
+
+    <div class="pv" style="margin-top:1.6rem">
+      <span class="pv-tag">Preview only: shows after the client says OK</span>
+      <ul class="work">
+        <li><a href="https://www.claritymindcare.com/" target="_blank" rel="noopener"><span class="shot"><i><b></b></i><img src="assets/work-clarity.2bade006.webp" width="960" height="600" loading="lazy" alt=""></span><span class="work-name">Clarity MindCare</span><span class="work-desc">Client site · telehealth psychiatry in four states</span><span class="work-go">Visit the site →</span></a></li>
+        <li><a href="https://ryenellis-dev.github.io/riverwell-preview/" target="_blank" rel="noopener"><span class="shot"><i><b></b></i><img src="assets/work-riverwell.a869ccd9.webp" width="960" height="600" loading="lazy" alt=""></span><span class="work-name">Riverwell Psychiatry</span><span class="work-desc">Client site · telehealth psychiatry in Texas</span><span class="work-go">See the site →</span></a></li>
+      </ul>
+    </div>
+
+
+    <h3 class="sub-h">Example sites</h3>
+    <ul class="work">
+      <li><a href="example-practice-1/index.html"><span class="shot"><i><b></b></i><img src="assets/work-northlight.311e1fe7.webp" width="960" height="600" loading="lazy" alt=""></span><span class="work-name">Northlight Psychiatry</span><span class="work-desc ex">Example · made-up psychiatry practice</span><span class="work-go">Open the example →</span></a></li>
+      <li><a href="example-practice-2/index.html"><span class="shot"><i><b></b></i><img src="assets/work-brightside.f8c59d83.webp" width="960" height="600" loading="lazy" alt=""></span><span class="work-name">Brightside Family Dental</span><span class="work-desc ex">Example · made-up dental office</span><span class="work-go">Open the example →</span></a></li>
+      <li><a href="example-practice-3/index.html"><span class="shot"><i><b></b></i><img src="assets/work-maple.43054b6b.webp" width="960" height="600" loading="lazy" alt=""></span><span class="work-name">Maple &amp; Paw Animal Clinic</span><span class="work-desc ex">Example · made-up veterinary clinic</span><span class="work-go">Open the example →</span></a></li>
+    </ul>
+    <p class="fine">Examples are made-up practices, built to show what yours could look like.</p>
+    <p class="next"><a class="btn btn-solid" href="#start">Get a free sample →</a></p>
+  </div>
+</section>
+
+<section class="sec alt" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker">How it works</p><h2 id="how-h">Three <em>simple</em> steps</h2></div>
+    <div class="grid3">
+      <article class="card"><span class="num">01</span><h3>We make a free sample</h3><p>Send your current site or Psychology Today link. We build your new homepage.</p></article>
+      <article class="card"><span class="num">02</span><h3>You pick and tweak</h3><p>Tell us what to change. We adjust it until it feels like you.</p></article>
+      <article class="card"><span class="num">03</span><h3>It goes live</h3><p>We finish the pages, connect your domain and launch.</p></article>
+    </div>
+    <p class="fine center">Don't love the sample? You owe nothing.</p>
+    <p class="next center"><a class="btn btn-solid" href="#start">Get a free sample →</a></p>
+  </div>
+</section>
+
+<section class="sec" id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Pricing</p><h2 id="price-h">Simple prices, <em>no surprises</em></h2><p>Your price is agreed before any work begins.</p></div>
+    <div class="grid2">
+      <article class="card">
+        <h3>Your website</h3>
+        <p>Most practice sites</p>
+        <p class="price-big"><small>about</small> $225</p>
+        <dl class="prices">
+          <div><dt>Each extra provider</dt><dd>+$30</dd></div>
+          <div><dt>Your sample</dt><dd>Free</dd></div>
+        </dl>
+      </article>
+      <article class="card">
+        <h3>Keeping it online</h3>
+        <p>Optional. Host it with us, or on your own.</p>
+        <dl class="prices">
+          <div><dt>Hosting<small>Fast, secure, kept up to date</small></dt><dd>$10 <small>/ month</small></dd></div>
+          <div><dt>Domain<small>Your web address, in your name</small></dt><dd><small>about</small>$25 <small>/ year</small></dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="next"><a class="btn btn-solid" href="#start">Get a free sample →</a></p>
+  </div>
+</section>
+
+<section class="sec alt" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <article class="card about">
+      <div class="avatar" aria-hidden="true">R</div>
+      <div>
+        <h2 id="about-h">Meet Ryen</h2>
+        <p class="role">Founder · your project lead</p>
+        <p>Lug &amp; Lantern is a small family studio, part of Ward Crew Inc. You work with Ryen from the first message to launch, and after.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker">FAQ</p><h2 id="faq-h">Questions, <em>answered</em></h2></div>
+    <div class="faq">
+      <details><summary>What does it cost?</summary><p>Most practice sites are about $225, plus $30 for each extra provider. Hosting is $10 a month, and a domain is about $25 a year. Your sample is free.</p></details>
+      <details><summary>How long does it take?</summary><p>It depends on how quickly we can trade details. Your sample comes first, so you see real progress before you decide anything.</p></details>
+      <details><summary>Who hosts my site?</summary><p>We can, for $10 a month. Or you can host it yourself, and we'll help you set it up.</p></details>
+      <details><summary>Who owns my domain?</summary><p>You do. If you already have one, you add us as a user on your account, so you never share your password.</p></details>
+      <details><summary>What about patient privacy?</summary><p>Your site doesn't collect health information: no tracking pixels, and no forms that ask about symptoms. Booking buttons go to the portal you already use, like SimplePractice or Headway.</p></details>
+      <details><summary>Can you redo the site I have?</summary><p>Yes. Send us the link and we'll start from it.</p></details>
+    </div>
+    <p class="next center"><a class="btn btn-solid" href="#start">Get a free sample →</a></p>
+  </div>
+</section>
+
+<section class="sec alt" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker">Get started</p><h2 id="start-h">Let's make <em>your sample</em></h2><p>Free. No obligation.</p></div>
+    <div class="start">
+      <article class="card">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
+        <h3>Get a free sample</h3>
+        <p>Send your current website or Psychology Today link. That's all we need.</p>
+        <div class="field"><label for="f-link">Your link <span class="opt-note">(optional)</span></label><input id="f-link" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>
+        <a class="btn btn-solid" id="sampleBtn" href="mailto:ryen.alpert@gmail.com?subject=Free%20sample">Email it to us →</a>
+        <p class="note">No link? Just tell us your name and practice. Please leave out any health details.</p>
+      </article>
+      <article class="card" id="call">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <h3>Book a 15-minute call</h3>
+        <p>Pick a time. Phone or video, your choice.</p>
+        <fieldset class="field">
+          <legend>Day and time <span class="opt-note">(Eastern)</span></legend>
+          <div class="days" id="days" role="group" aria-label="Day"></div>
+          <div class="times" id="times" role="group" aria-label="Time"></div>
+        </fieldset>
+        <p class="picked" id="picked" aria-live="polite"></p>
+        <a class="btn btn-solid" id="callBtn" href="mailto:ryen.alpert@gmail.com?subject=15-minute%20call">Request this time →</a>
+        <p class="note">Opens your email with the time filled in. We'll confirm.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready when <em>you are</em></h2>
+    <p>Your sample is free. No obligation.</p>
+    <a class="btn btn-solid" href="#start">Get a free sample →</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h4>Lug &amp; Lantern Web Studio</h4><p>The web studio of Ward Crew Inc., a family business.</p></div>
+      <div><h4>Calls</h4><p>Mon–Thu 12:45–8 · Fri 7–8 · Sat–Sun 10–8, Eastern</p></div>
+      <div><h4>Contact</h4><p><a href="mailto:ryen.alpert@gmail.com">ryen.alpert@gmail.com</a></p></div>
+    </div>
+    <p style="margin-top:1.5rem">© 2026 Ward Crew Inc.</p>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-soft" href="#call">15-min call</a><a class="btn btn-solid" href="#start">Free sample</a></div>
+
+<script>
+(() => {
+  'use strict';
+  /* Settings. The email comes from site.config.mjs at build time. */
+  const CONFIG = {
+    email: 'ryen.alpert@gmail.com',
+    timeZone: 'America/New_York',
+    // Call hours: minutes after midnight [start, end], by weekday (0 = Sunday)
+    hours: { 0: [600, 1200], 1: [765, 1200], 2: [765, 1200], 3: [765, 1200], 4: [765, 1200], 5: [420, 1200], 6: [600, 1200] }
+  };
+  const CALL = 15, LEAD = 2 * 3600e3, STEP = 30;
+  const $ = s => document.querySelector(s);
+  const mail = (subject, body) => `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  /* Free sample: the link goes into the email, nothing is sent from this page */
+  const link = $('#f-link'), sampleBtn = $('#sampleBtn');
+  function setSample() {
+    const v = link.value.trim();
+    sampleBtn.href = mail('Free sample', (v ? `My current site or profile: ${v}\n\n` : 'My name and practice: \n\n') + 'Please make me a free sample.');
+  }
+  link.addEventListener('input', setSample); setSample();
+
+  /* Eastern Time helpers */
+  const zfmt = new Intl.DateTimeFormat('en-US', { timeZone: CONFIG.timeZone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
+  function zparts(d) { const o = {}; for (const p of zfmt.formatToParts(d)) o[p.type] = p.value; return { y: +o.year, m: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute }; }
+  function zoned(y, m, d, mins) {
+    const guess = Date.UTC(y, m - 1, d, Math.floor(mins / 60), mins % 60), p = zparts(new Date(guess));
+    return new Date(guess - (Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi) - guess));
+  }
+  function fmtMin(mins) {
+    const h = Math.floor(mins / 60), m = mins % 60, h12 = ((h + 11) % 12) + 1;
+    return `${h12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  }
+
+  /* Open days and times */
+  function slotsFor(day) {
+    const out = [], now = Date.now();
+    for (let t = Math.ceil(day.span[0] / STEP) * STEP; t <= day.span[1] - CALL; t += STEP) {
+      if (zoned(day.y, day.m, day.d, t).getTime() > now + LEAD) out.push(t);
+    }
+    return out;
+  }
+  function openDays() {
+    const t0 = zparts(new Date()), out = [], u = { timeZone: 'UTC' };
+    for (let i = 0; i < 14 && out.length < 7; i++) {
+      const base = new Date(Date.UTC(t0.y, t0.m - 1, t0.d + i)), span = CONFIG.hours[base.getUTCDay()];
+      if (!span) continue;
+      const day = { y: base.getUTCFullYear(), m: base.getUTCMonth() + 1, d: base.getUTCDate(), span, today: i === 0,
+        label: base.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', ...u }),
+        wd: base.toLocaleDateString('en-US', { weekday: 'short', ...u }), md: base.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...u }),
+        long: base.toLocaleDateString('en-US', { weekday: 'long', ...u }) };
+      day.slots = slotsFor(day);
+      if (day.slots.length) out.push(day);
+    }
+    return out;
+  }
+  const days = openDays(), dayBox = $('#days'), timeBox = $('#times'), callBtn = $('#callBtn'), picked = $('#picked');
+  const pick = { day: 0, time: null };
+  function chip(text, small, pressed, data) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', String(pressed));
+    b.append(text);
+    if (small) { const s = document.createElement('small'); s.textContent = small; b.append(s); }
+    Object.assign(b.dataset, data);
+    return b;
+  }
+  function draw() {
+    dayBox.replaceChildren(...days.map((d, i) => chip(d.today ? 'Today' : d.wd, d.md, pick.day === i, { day: i })));
+    const day = days[pick.day];
+    timeBox.replaceChildren(...(day ? day.slots : []).map((t, i) => chip(fmtMin(t), '', pick.time === i, { time: i })));
+    const when = day && pick.time != null ? `${day.label}, ${fmtMin(day.slots[pick.time])} Eastern` : '';
+    picked.textContent = when ? `Picked: ${when}` : '';
+    callBtn.href = mail('15-minute call', when
+      ? `I'd like a 15-minute call on ${when}.\n\nPhone or video: \nBest number or email: \n`
+      : `I'd like a 15-minute call.\n\nGood days and times for me: \nPhone or video: \n`);
+  }
+  dayBox.addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; pick.day = Number(b.dataset.day); pick.time = null; draw(); dayBox.querySelector(`[data-day="${pick.day}"]`).focus(); });
+  timeBox.addEventListener('click', e => { const b = e.target.closest('[data-time]'); if (!b) return; pick.time = Number(b.dataset.time); draw(); timeBox.querySelector(`[data-time="${pick.time}"]`).focus(); });
+  draw();
+  if (days[0]) $('#nextOpen').textContent = `${days[0].today ? 'Today' : days[0].long}, ${fmtMin(days[0].slots[0])}`;
+})();
+</script>
+</body>
+</html>
